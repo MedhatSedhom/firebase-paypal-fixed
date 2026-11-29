@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PayPal Checkout Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 3rem auto; padding: 0 1rem; }
+    label { display: block; margin-bottom: 1rem; }
+    input { width: 100%; padding: .5rem; font-size: 1rem; }
+    #status { margin-top: 1rem; min-height: 1.5rem; }
+    .error { color: #b00020; } .ok { color: #1b5e20; }
+  </style>
+  <script src="https://www.paypal.com/sdk/js?client-id=<%= encodeURIComponent(paypalClientId || '') %>&currency=<%= currency %>"></script>
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <h1>PayPal Checkout Demo</h1>
+  <label>Amount (<%= currency %>)
+    <input id="amount" type="number" min="0.01" step="0.01" value="10.00">
+  </label>
+  <div id="paypal"></div>
+  <p id="status" role="status"></p>
+</body>
+</html>
